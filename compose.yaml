@@ -1,0 +1,9 @@
+service:
+  counter:1.0:
+    build:
+    ports:
+      - "8000:5000"
+    enviroment:
+    depends_on:
+    networks:
+      - app-net
