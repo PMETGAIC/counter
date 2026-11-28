@@ -1,9 +1,23 @@
-service:
-  counter:1.0:
-    build:
+services:
+  web:
+    build: .
     ports:
       - "8000:5000"
-    enviroment:
+    environment:
+      - REDIS_HOST=cache
     depends_on:
-    networks:
-      - app-net
+      cache:
+        condition: service_healthy
+
+  cache:
+    image: redis:8-alpine
+    volumes:
+      - cache-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  cache-data:
